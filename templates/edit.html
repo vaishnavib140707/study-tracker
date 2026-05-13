@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Task</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="toggle-btn"
+onclick="toggleTheme()">
+Toggle Mode
+</button>
+
+<div class="container">
+
+<h1>Edit Task</h1>
+
+<form method="POST">
+
+<input type="text"
+name="task"
+value="{{ task[2] }}"
+required>
+
+<br>
+
+<input type="date"
+name="due_date"
+value="{{ task[3] }}"
+required>
+
+<br>
+
+<button type="submit">
+Save Changes
+</button>
+
+</form>
+
+<br>
+
+<a href="/dashboard">
+<button>Back</button>
+</a>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

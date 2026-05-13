@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="toggle-btn"
+onclick="toggleTheme()">
+Toggle Mode
+</button>
+
+<div class="container">
+
+<h1>Welcome {{ username }}</h1>
+
+<a href="/logout">
+<button>Logout</button>
+</a>
+
+<h2>Add Task</h2>
+
+<form method="POST">
+
+<input type="text"
+name="task"
+placeholder="Enter Task"
+required>
+
+<input type="date"
+name="due_date"
+required>
+
+<button type="submit">
+Add Task
+</button>
+
+</form>
+
+<h2>Your Tasks</h2>
+
+<table>
+
+<tr>
+
+<th>Task</th>
+<th>Due Date</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+{% for task in tasks %}
+
+<tr>
+
+<td>{{ task[2] }}</td>
+
+<td>{{ task[3] }}</td>
+
+<td>
+
+{% if task[4] == 1 %}
+
+✅ Completed
+
+{% else %}
+
+⏳ Pending
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="/complete/{{ task[0] }}">
+<button>Done</button>
+</a>
+
+<a href="/edit/{{ task[0] }}">
+<button>Edit</button>
+</a>
+
+<a href="/delete/{{ task[0] }}">
+<button>Delete</button>
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

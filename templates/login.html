@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<button class="toggle-btn"
+onclick="toggleTheme()">
+Toggle Mode
+</button>
+
+<div class="container">
+
+    <h1>Study Tracker</h1>
+
+    <h2>Login</h2>
+
+    <form method="POST">
+
+        <input type="text"
+        name="username"
+        placeholder="Username"
+        required>
+
+        <br>
+
+        <input type="password"
+        name="password"
+        placeholder="Password"
+        required>
+
+        <br>
+
+        <button type="submit">
+        Login
+        </button>
+
+    </form>
+
+    <h2>Create Account</h2>
+
+    <form action="/register" method="POST">
+
+        <input type="text"
+        name="username"
+        placeholder="New Username"
+        required>
+
+        <br>
+
+        <input type="password"
+        name="password"
+        placeholder="New Password"
+        required>
+
+        <br>
+
+        <button type="submit">
+        Register
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
